@@ -302,19 +302,6 @@ If `zxing-cpp` is not an option, these also read Data Matrix:
 
 These do **not** work: `zbar` (no Data Matrix support) and OpenCV's `QRCodeDetector` (QR only).
 
-To understand why `zbar` failed, it helps to see the code. A small helper (`dmview.py`) crops the white border, finds the module size and prints the matrix with block characters:
-
-```text
-infos.gif: 64x64 modules, 3px per module
-
-█ █▄▀▄▀ █ ▀▄█ ▀▄█▄▀ █ █ █▄█ ▀ ▀▄█▄█▄▀ ▀▄▀▄█ ▀ █▄█ ▀▄█▄█ █▄▀▄█▄█▄
-█▀  █▄█ █ ▄██▄▀▄██▀█▀▄ ▀▀▀   ▄ ▄██  █  ▄██  ▄█▀▄█▄▄ █▀▄▄ ▀ █▀▄█▄
-█ ▄▀ ▀ ▄  ▄▄▄▀█▄█▀▄▀▄ ███▀█ ██▀▄█▄▄█ ▄ ▀ ██▄ ▀▄▄██▀█▀ █  ▀▀ ▀█▄▄
-...
-regions: 4x4, each 16x16 modules (border included)
-```
-
-The same script saves `matrix_annotated.png`, where the solid **L** (the finder pattern) is red, the alternating **timing pattern** is green and the data is black. The 64x64 symbol is made of 4x4 regions, each with its own red L and green edge. There are no corner squares and no bars. That is exactly the structure `zbar` does not know how to read.
 
 ---
 
